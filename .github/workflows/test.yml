@@ -13,7 +13,7 @@ env:
 jobs:
   backend-tests:
     name: Backend Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, tetrazero]
     
     strategy:
       matrix:
@@ -68,7 +68,7 @@ jobs:
 
   frontend-tests:
     name: Frontend Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, tetrazero]
     
     steps:
     - name: Checkout code
@@ -111,7 +111,7 @@ jobs:
 
   e2e-tests:
     name: End-to-End Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, tetrazero]
     needs: [backend-tests, frontend-tests]
     
     services:
@@ -207,7 +207,7 @@ jobs:
 
   security-audit:
     name: Security Audit
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, tetrazero]
     
     steps:
     - name: Checkout code
@@ -246,7 +246,7 @@ jobs:
 
   performance-tests:
     name: Performance Tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, tetrazero]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     
     steps:
@@ -271,7 +271,7 @@ jobs:
 
   build-and-deploy:
     name: Build and Deploy (Staging)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, tetrazero]
     needs: [backend-tests, frontend-tests, e2e-tests, security-audit]
     if: github.ref == 'refs/heads/develop' && github.event_name == 'push'
     
@@ -292,7 +292,7 @@ jobs:
 
   notify:
     name: Notify Results
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, tetrazero]
     needs: [backend-tests, frontend-tests, e2e-tests, security-audit]
     if: always()
     
